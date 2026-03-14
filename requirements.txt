@@ -1,0 +1,38 @@
+# Core
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+pydantic[email]>=2.10,<3
+pydantic-settings>=2.7,<3
+
+# Database
+sqlalchemy[asyncio]>=2.0,<3
+asyncpg>=0.30,<1
+psycopg2-binary>=2.9,<3
+alembic>=1.14,<2
+
+# Auth
+python-jose[cryptography]>=3.3,<4
+passlib[bcrypt]>=1.7,<2
+bcrypt>=4.0,<4.1
+python-multipart>=0.0.20
+
+# Celery
+celery[redis]>=5.4,<6
+redis>=5.2,<6
+
+# Providers - Transcription
+openai>=1.58,<2
+openai-whisper>=20240930
+assemblyai>=0.41,<1
+
+# Providers - LLM
+anthropic>=0.42,<1
+
+# Providers - Storage
+boto3>=1.36,<2
+
+# HTTP
+httpx>=0.28,<1
+
+# Utils
+python-dotenv>=1.0,<2
