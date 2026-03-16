@@ -13,6 +13,7 @@ class LLMProviderType(str, Enum):
     CLAUDE = "claude"
     OPENAI = "openai"
     OLLAMA = "ollama"
+    GROQ = "groq"
 
 
 class StorageBackendType(str, Enum):
@@ -59,6 +60,10 @@ class Settings(BaseSettings):
     # Ollama (free, local)
     OLLAMA_BASE_URL: str = "http://localhost:11434"
     OLLAMA_MODEL: str = "llama3"
+
+    # Groq (free, fast cloud inference)
+    GROQ_API_KEY: str = ""
+    GROQ_MODEL: str = "llama-3.3-70b-versatile"
 
     # Upload
     MAX_UPLOAD_SIZE_MB: int = 500

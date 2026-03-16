@@ -77,6 +77,7 @@ async def upload_meeting(
     # Store file (blocking I/O in thread)
     storage = get_storage_provider()
     storage_path = f"meetings/{uuid.uuid4()}{ext}"
+    # idea di usare asyncio.to_thread per evitare di bloccare l'event loop durante l'operazione di I/O del file system (non ci avevo mai effettivmamente pensato)
     await asyncio.to_thread(storage.save, file_data, storage_path)
 
     # Create meeting record
