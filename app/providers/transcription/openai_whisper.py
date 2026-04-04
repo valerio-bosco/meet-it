@@ -10,15 +10,16 @@ from app.providers.transcription.base import (
 
 
 class OpenAIWhisperProvider(TranscriptionProvider):
-    def __init__(self, api_key: str, model: str = "whisper-1"):
+    def __init__(self, api_key: str, model: str = "whisper-1", language: str = ""):
         self._client = OpenAI(api_key=api_key)
         self._model = model
+        self._language = language or None
 
     @classmethod
     def from_settings(cls) -> "OpenAIWhisperProvider":
         from app.config import settings
 
-        return cls(api_key=settings.OPENAI_API_KEY)
+        return cls(api_key=settings.OPENAI_API_KEY, language=settings.TRANSCRIPTION_LANGUAGE)
 
     @property
     def name(self) -> str:
@@ -26,12 +27,15 @@ class OpenAIWhisperProvider(TranscriptionProvider):
 
     def transcribe(self, audio_path: str) -> TranscriptionResult:
         with open(audio_path, "rb") as audio_file:
-            response = self._client.audio.transcriptions.create(
+            kwargs = dict(
                 model=self._model,
                 file=audio_file,
                 response_format="verbose_json",
                 timestamp_granularities=["segment"],
             )
+            if self._language:
+                kwargs["language"] = self._language
+            response = self._client.audio.transcriptions.create(**kwargs)
 
         segments = []
         for seg in getattr(response, "segments", []) or []:

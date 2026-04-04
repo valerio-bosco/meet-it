@@ -8,13 +8,16 @@ from app.providers.transcription.base import (
 
 
 class LocalWhisperProvider(TranscriptionProvider):
-    def __init__(self, model_size: str = "base"):
+    def __init__(self, model_size: str = "base", language: str = ""):
         self._model_size = model_size
+        self._language = language or None
         self._model = None
 
     @classmethod
     def from_settings(cls) -> "LocalWhisperProvider":
-        return cls()
+        from app.config import settings
+
+        return cls(language=settings.TRANSCRIPTION_LANGUAGE)
 
     def _get_model(self):
         if self._model is None:
@@ -27,7 +30,7 @@ class LocalWhisperProvider(TranscriptionProvider):
 
     def transcribe(self, audio_path: str) -> TranscriptionResult:
         model = self._get_model()
-        result = model.transcribe(audio_path)
+        result = model.transcribe(audio_path, language=self._language)
 
         segments = []
         for seg in result.get("segments", []):

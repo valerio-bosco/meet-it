@@ -39,6 +39,7 @@ class Settings(BaseSettings):
 
     # Providers
     TRANSCRIPTION_PROVIDER: TranscriptionProviderType = TranscriptionProviderType.OPENAI_WHISPER
+    TRANSCRIPTION_LANGUAGE: str = ""  # ISO-639-1 code (e.g. "it", "en", "es"). Empty = auto-detect.
     LLM_PROVIDER: LLMProviderType = LLMProviderType.CLAUDE
     STORAGE_BACKEND: StorageBackendType = StorageBackendType.LOCAL
 
