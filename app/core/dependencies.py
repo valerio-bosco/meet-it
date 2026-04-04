@@ -8,6 +8,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.security import decode_token
 from app.database import get_async_session
 from app.models.user import User
+from app.providers.llm import get_llm_provider
+from app.providers.llm.base import LLMProvider
+from app.providers.storage import get_storage_provider
+from app.providers.storage.base import StorageProvider
+from app.providers.transcription import get_transcription_provider
+from app.providers.transcription.base import TranscriptionProvider
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
@@ -31,3 +37,15 @@ async def get_current_user(
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found")
 
     return user
+
+
+def get_storage() -> StorageProvider:
+    return get_storage_provider()
+
+
+def get_llm() -> LLMProvider:
+    return get_llm_provider()
+
+
+def get_transcription() -> TranscriptionProvider:
+    return get_transcription_provider()

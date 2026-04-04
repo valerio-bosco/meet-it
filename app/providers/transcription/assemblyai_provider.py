@@ -12,6 +12,12 @@ class AssemblyAIProvider(TranscriptionProvider):
         aai.settings.api_key = api_key
         self._transcriber = aai.Transcriber()
 
+    @classmethod
+    def from_settings(cls) -> "AssemblyAIProvider":
+        from app.config import settings
+
+        return cls(api_key=settings.ASSEMBLYAI_API_KEY)
+
     @property
     def name(self) -> str:
         return "assemblyai"

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 
@@ -38,4 +40,10 @@ class LLMProvider(ABC):
 
     @property
     @abstractmethod
-    def name(self) -> str: ...
+    def name(self) -> str: ... 
+
+    @classmethod
+    @abstractmethod
+    def from_settings(cls) -> LLMProvider:
+        """Create an instance configured from application settings."""
+        ...

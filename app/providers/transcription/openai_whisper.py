@@ -14,6 +14,12 @@ class OpenAIWhisperProvider(TranscriptionProvider):
         self._client = OpenAI(api_key=api_key)
         self._model = model
 
+    @classmethod
+    def from_settings(cls) -> "OpenAIWhisperProvider":
+        from app.config import settings
+
+        return cls(api_key=settings.OPENAI_API_KEY)
+
     @property
     def name(self) -> str:
         return "openai_whisper"

@@ -62,6 +62,12 @@ class GroqLLMProvider(LLMProvider):
         )
         self._model = model
 
+    @classmethod
+    def from_settings(cls) -> "GroqLLMProvider":
+        from app.config import settings
+
+        return cls(api_key=settings.GROQ_API_KEY, model=settings.GROQ_MODEL)
+
     @property
     def name(self) -> str:
         return "groq"

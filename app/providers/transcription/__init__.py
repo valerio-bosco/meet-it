@@ -1,20 +1,20 @@
-from app.config import TranscriptionProviderType, settings
+from app.config import settings
+from app.providers.registry import registry
 from app.providers.transcription.base import TranscriptionProvider
+
+registry.register(
+    TranscriptionProvider, "openai_whisper",
+    "app.providers.transcription.openai_whisper", "OpenAIWhisperProvider",
+)
+registry.register(
+    TranscriptionProvider, "local_whisper",
+    "app.providers.transcription.local_whisper", "LocalWhisperProvider",
+)
+registry.register(
+    TranscriptionProvider, "assemblyai",
+    "app.providers.transcription.assemblyai_provider", "AssemblyAIProvider",
+)
 
 
 def get_transcription_provider() -> TranscriptionProvider:
-    match settings.TRANSCRIPTION_PROVIDER:
-        case TranscriptionProviderType.OPENAI_WHISPER:
-            from app.providers.transcription.openai_whisper import OpenAIWhisperProvider
-
-            return OpenAIWhisperProvider(api_key=settings.OPENAI_API_KEY)
-        case TranscriptionProviderType.LOCAL_WHISPER:
-            from app.providers.transcription.local_whisper import LocalWhisperProvider
-
-            return LocalWhisperProvider()
-        case TranscriptionProviderType.ASSEMBLYAI:
-            from app.providers.transcription.assemblyai_provider import AssemblyAIProvider
-
-            return AssemblyAIProvider(api_key=settings.ASSEMBLYAI_API_KEY)
-        case _:
-            raise ValueError(f"Unknown transcription provider: {settings.TRANSCRIPTION_PROVIDER}")
+    return registry.resolve(TranscriptionProvider, settings.TRANSCRIPTION_PROVIDER.value)

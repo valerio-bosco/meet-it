@@ -59,6 +59,12 @@ class ClaudeLLMProvider(LLMProvider):
         self._client = Anthropic(api_key=api_key)
         self._model = model
 
+    @classmethod
+    def from_settings(cls) -> "ClaudeLLMProvider":
+        from app.config import settings
+
+        return cls(api_key=settings.ANTHROPIC_API_KEY)
+
     @property
     def name(self) -> str:
         return "claude"

@@ -59,6 +59,12 @@ class OllamaLLMProvider(LLMProvider):
         self._base_url = base_url.rstrip("/")
         self._model = model
 
+    @classmethod
+    def from_settings(cls) -> "OllamaLLMProvider":
+        from app.config import settings
+
+        return cls(base_url=settings.OLLAMA_BASE_URL, model=settings.OLLAMA_MODEL)
+
     @property
     def name(self) -> str:
         return "ollama"

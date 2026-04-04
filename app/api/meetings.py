@@ -6,10 +6,10 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Upload
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
-from app.core.dependencies import get_current_user
+from app.core.dependencies import get_current_user, get_storage
 from app.database import get_async_session
 from app.models.user import User
-from app.providers.storage import get_storage_provider
+from app.providers.storage.base import StorageProvider
 from app.schemas.meeting import MeetingDetail, MeetingListItem, PaginatedMeetings
 from app.services.meeting_service import (
     create_meeting,
@@ -30,6 +30,7 @@ async def upload_meeting(
     metadata: str = Form(...),
     current_user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_async_session),
+    storage: StorageProvider = Depends(get_storage),
 ):
     """Upload a meeting recording with metadata.
 
@@ -75,9 +76,7 @@ async def upload_meeting(
         )
 
     # Store file (blocking I/O in thread)
-    storage = get_storage_provider()
     storage_path = f"meetings/{uuid.uuid4()}{ext}"
-    # idea di usare asyncio.to_thread per evitare di bloccare l'event loop durante l'operazione di I/O del file system (non ci avevo mai effettivmamente pensato)
     await asyncio.to_thread(storage.save, file_data, storage_path)
 
     # Create meeting record

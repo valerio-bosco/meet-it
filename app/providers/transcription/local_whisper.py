@@ -12,6 +12,10 @@ class LocalWhisperProvider(TranscriptionProvider):
         self._model_size = model_size
         self._model = None
 
+    @classmethod
+    def from_settings(cls) -> "LocalWhisperProvider":
+        return cls()
+
     def _get_model(self):
         if self._model is None:
             self._model = whisper.load_model(self._model_size)
